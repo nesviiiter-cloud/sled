@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#191e1c">
+<title>СЛЕД — учебный маркетплейс</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#market" aria-label="СЛЕД, витрина"><span class="mark" aria-hidden="true">▥</span> СЛЕД</a>
+<nav aria-label="Основная навигация"><a href="#market" id="link-market">Витрина</a><a href="#research" id="link-research">Исследователь</a></nav>
+<span class="mode">Локальный стенд</span>
+</div></header>
+<main>
+<p id="connection" role="status">Подключение к локальному API…</p>
+<section id="market">
+<div class="intro"><div><div class="kicker">УЧЕБНЫЙ МАРКЕТПЛЕЙС</div><h1>Витрина</h1><p>Откройте товар и оформите заказ от имени покупателя U17.</p></div></div>
+<div class="market-layout"><section aria-labelledby="catalog-title"><h2 id="catalog-title">Каталог</h2><div id="catalog" class="cards"></div></section>
+<aside><div class="side-head"><h2>Заказы</h2><span class="count" id="order-count">0</span></div><div id="orders"></div></aside></div>
+</section>
+<section id="research" hidden>
+<div class="intro"><div><div class="kicker">ЦИФРОВЫЕ СЛЕДЫ</div><h1>Исследователь</h1><p>Проследите путь действия от HTTP-запроса до строки заказа.</p></div></div>
+<div class="notice"><a href="/analysis#analysis" target="_blank" rel="noopener">Открыть автоматический анализ</a> · Время в UTC. Автономная копия на компьютере со стендом — archive/traces/report.html.</div>
+<div class="tabs" aria-label="Источники данных"><button data-source="timeline">Хронология</button><button data-source="http">HTTP-журнал</button><button data-source="app">Журнал приложения</button><button data-source="db">SQLite</button></div>
+<section class="panel"><div class="side-head"><h2 id="source-title">Хронология</h2><span class="count" id="record-count">0</span></div><div id="records"></div></section>
+</section>
+</main>
+<div id="chat-widget">
+  <section id="order-chat" role="dialog" aria-labelledby="chat-title" hidden>
+    <div class="chat-heading">
+      <div><h2 id="chat-title">Переписка по заказам</h2><p class="meta">Автоматические сообщения</p></div>
+      <button id="chat-close" class="close" type="button" aria-label="Закрыть переписку">×</button>
+    </div>
+    <div id="chat-feed" role="log" aria-label="Сообщения о заказах" tabindex="0"></div>
+  </section>
+  <button type="button" id="chat-toggle" aria-controls="order-chat" aria-expanded="false" aria-haspopup="dialog">Чат заказов</button>
+</div>
+<footer><span>СЛЕД / Лаборатория цифровых следов</span></footer>
+<dialog id="product-dialog" aria-labelledby="product-title"><div class="dialog-bar"><span class="kicker">КАРТОЧКА ТОВАРА</span><form method="dialog"><button class="close" aria-label="Закрыть">×</button></form></div><div id="product-detail"></div></dialog>
+<div role="status" id="feedback" class="feedback"></div>
+</body></html>
